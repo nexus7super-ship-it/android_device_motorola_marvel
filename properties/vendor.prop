@@ -346,3 +346,6 @@ ro.crypto.metadata_init_delete_all_keys.enabled=true
 
 # WiFi
 wifi.aware.interface=wifi-aware0
+
+# ZRAM
+ro.vendor.zram.swapon=true
