@@ -57,6 +57,7 @@ BOARD_RAMDISK_USE_LZ4 := true
 BOARD_INCLUDE_DTB_IN_BOOTIMG := true
 BOARD_USES_QCOM_MERGE_DTBS_SCRIPT := true
 TARGET_NEEDS_DTBOIMAGE := true
+TARGET_MERGE_DTBS_WILDCARD := volcano*base
 
 # Filesystem
 TARGET_FS_CONFIG_GEN := $(DEVICE_PATH)/config.fs
@@ -99,14 +100,85 @@ BOARD_SYSTEM_KERNEL_MODULES_LOAD := $(strip $(shell cat $(DEVICE_PATH)/modules.l
 BOARD_VENDOR_KERNEL_MODULES_LOAD := $(strip $(shell cat $(DEVICE_PATH)/modules.load))
 BOARD_VENDOR_RAMDISK_KERNEL_MODULES_LOAD := $(strip $(shell cat $(DEVICE_PATH)/modules.load.vendor_boot))
 BOARD_VENDOR_RAMDISK_RECOVERY_KERNEL_MODULES_LOAD := $(strip $(shell cat $(DEVICE_PATH)/modules.load.recovery))
-BOOT_KERNEL_MODULES := $(BOARD_VENDOR_RAMDISK_RECOVERY_KERNEL_MODULES_LOAD)
+# modules.load.vendor_ramdisk has dependencies that are not in any load list
+BOOT_KERNEL_MODULES := $(sort \
+    $(BOARD_VENDOR_RAMDISK_KERNEL_MODULES_LOAD) \
+    $(BOARD_VENDOR_RAMDISK_RECOVERY_KERNEL_MODULES_LOAD) \
+    $(strip $(shell cat $(DEVICE_PATH)/modules.load.vendor_ramdisk)))
 SYSTEM_KERNEL_MODULES := $(BOARD_SYSTEM_KERNEL_MODULES_LOAD)
 
 BOARD_SYSTEM_KERNEL_MODULES_BLOCKLIST_FILE := $(TARGET_KERNEL_SOURCE)/modules.systemdlkm_blocklist.msm.pineapple
 BOARD_VENDOR_KERNEL_MODULES_BLOCKLIST_FILE := $(TARGET_KERNEL_SOURCE)/modules.vendor_blocklist.msm.pineapple
 BOARD_VENDOR_RAMDISK_KERNEL_MODULES_BLOCKLIST_FILE := $(BOARD_VENDOR_KERNEL_MODULES_BLOCKLIST_FILE)
 
-# TODO(phase 2): TARGET_KERNEL_EXT_MODULES once kernel/motorola/sm7635-modules exists
+# Modules which provide necessary symbols for other modules must be added first
+TARGET_KERNEL_EXT_MODULES := \
+    qcom/opensource/datarmnet-ext/mem \
+    qcom/opensource/dataipa/drivers/platform/msm \
+    qcom/opensource/datarmnet/core \
+    qcom/opensource/datarmnet-ext/shs \
+    qcom/opensource/dsp-kernel \
+    qcom/opensource/mm-drivers/hw_fence \
+    qcom/opensource/mm-drivers/msm_ext_display \
+    qcom/opensource/mm-drivers/sync_fence \
+    qcom/opensource/mmrm-driver \
+    qcom/opensource/securemsm-kernel \
+    qcom/opensource/synx-kernel \
+    qcom/opensource/wlan/platform
+
+TARGET_KERNEL_EXT_MODULES += \
+    nxp/opensource/driver \
+    qcom/opensource/audio-kernel \
+    qcom/opensource/bt-kernel \
+    qcom/opensource/camera-kernel \
+    qcom/opensource/datarmnet-ext/aps \
+    qcom/opensource/datarmnet-ext/offload \
+    qcom/opensource/datarmnet-ext/perf \
+    qcom/opensource/datarmnet-ext/perf_tether \
+    qcom/opensource/datarmnet-ext/sch \
+    qcom/opensource/datarmnet-ext/wlan \
+    qcom/opensource/display-drivers/msm \
+    qcom/opensource/eva-kernel \
+    qcom/opensource/graphics-kernel \
+    qcom/opensource/mm-sys-kernel/ubwcp \
+    qcom/opensource/video-driver \
+    qcom/opensource/wlan/qcacld-3.0/.wcn6450
+
+# Motorola drivers, ordered so that symbol providers come first
+TARGET_KERNEL_EXT_MODULES += \
+    motorola/drivers/mmi_annotate \
+    motorola/drivers/mmi_info \
+    motorola/drivers/mmi_relay \
+    motorola/drivers/sensors \
+    motorola/drivers/bk_log \
+    motorola/drivers/power/bm_adsp_ulog \
+    motorola/drivers/power/mmi_charger \
+    motorola/drivers/power/qti_glink_charger \
+    motorola/drivers/power/qpnp_adaptive_charge \
+    motorola/drivers/power/mmi_lpd_mitigate \
+    motorola/drivers/input/touchscreen/touchscreen_mmi \
+    motorola/drivers/input/touchscreen/goodix_berlin_mmi \
+    motorola/drivers/input/misc/goodix_fod_mmi \
+    motorola/drivers/input/misc/rbs_fod_mmi \
+    motorola/drivers/misc/awinic/haptic_hv_qcom_v1.10.0 \
+    motorola/drivers/misc/awinic/sarsensor \
+    motorola/drivers/misc/sx937x \
+    motorola/drivers/misc/mmi_lpm_dbg \
+    motorola/drivers/misc/mmi_stow \
+    motorola/drivers/misc/mmi_sys_temp \
+    motorola/drivers/misc/utag \
+    motorola/drivers/mmi_qcom_minidump \
+    motorola/drivers/moto_binder \
+    motorola/drivers/moto_f_usbnet \
+    motorola/drivers/moto_mmap_fault \
+    motorola/drivers/moto_netopt/con_dfpar \
+    motorola/drivers/moto_reboot_reason \
+    motorola/drivers/moto_sched \
+    motorola/drivers/moto_swap5 \
+    motorola/drivers/regulator/cam_aw37004 \
+    motorola/drivers/regulator/cam_aw37004_2nd \
+    motorola/drivers/watchdogtest \
+    motorola/drivers/wlan_antenna
 
 # Metadata
 BOARD_USES_METADATA_PARTITION := true
