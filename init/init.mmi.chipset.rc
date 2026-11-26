@@ -15,12 +15,6 @@ on init && property:ro.boot.default_usb_mode=device
     wait /sys/bus/platform/devices/${ro.boot.usb.dwc3_msm:-a600000.ssusb}/mode
     write /sys/bus/platform/devices/${ro.boot.usb.dwc3_msm:-a600000.ssusb}/mode peripheral
 
-on early-boot && property:ro.bootmode=mot-factory
-    chown system system /sys/private/tlmm_count
-    chown system system /sys/private/tlmm_num
-    chmod 0660 /sys/private/tlmm_count
-    chmod 0660 /sys/private/tlmm_num
-
 on early-boot && property:ro.boot.bm_ulog_enabled=1
     write /sys/module/bm_adsp_ulog/parameters/debug_enabled 1
 
@@ -36,19 +30,11 @@ on property:sys.boot_completed=1
     wait /sys/class/power_supply/battery/device/force_charging_disable
     write /sys/devices/platform/soc/soc:mmi,charger/state_sync 1
 
-on property:sys.boot_completed=1 && property:ro.vendor.build.motfactory=1
-    write /sys/class/power_supply/battery/device/factory_image_mode 1
-    chown system system /sys/class/power_supply/battery/device/force_charger_suspend
-
 on init && property:ro.product.is_production=true
     write /sys/kernel/cnss/recovery 1
 
 on property:ro.boot.console="" && property:init.svc.console=running
     stop console
-
-
-on shutdown && property:ro.bootmode=mot-factory
-    write /sys/module/mmi_charger/parameters/factory_kill_disable 1
 
 on property:vendor.sys.usb.udc_bind=*
    write /config/usb_gadget/g1/UDC ${vendor.sys.usb.udc_bind}

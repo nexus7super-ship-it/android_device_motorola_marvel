@@ -17,18 +17,9 @@ on init
     chown system log /proc/driver/mmi_annotate
     chmod 0640 /proc/driver/mmi_annotate
 
-on early-init && property:ro.bootmode=mot-factory
-    setprop ro.vendor.mot.factory true
-
-on early-init && property:ro.vendor.build.motfactory=1
-    setprop ro.vendor.mot.factory true
-
 on early-init
     # Need to wait for platform path for UTAGs driver to succeed
     wait /dev/block/platform/soc/${ro.boot.bootdevice}/by-name/hw
-
-    # initialize ro.vendor.mot.factory with default value when it is not set
-    setprop ro.vendor.mot.factory false
 
     # If utags driver is DLKM, script will load it,
     # otherwise it has to be already loaded
@@ -146,8 +137,6 @@ on post-fs
     chmod 0660 /sys/class/capsense/calibrate
 
 on post-fs-data
-    setprop ro.vendor.build.fingerprint ${ro.product.vendor.brand}/${ro.product.vendor.name}/${ro.product.vendor.device}:${ro.vendor.build.version.release}/${ro.vendor.build.id}/${ro.vendor.build.version.incremental}:${ro.vendor.build.type}/${ro.vendor.build.tags}
-
     setprop ro.product.model_for_attestation ${ro.product.vendor.model}
     setprop ro.product.brand_for_attestation ${ro.product.vendor.brand}
     setprop ro.product.name_for_attestation ${ro.product.vendor.name}
@@ -189,12 +178,6 @@ on post-fs-data
     chown vendor_pwric vendor_pwric /sys/class/power_supply/wireless/voltage_now
     chown vendor_pwric vendor_pwric /sys/class/power_supply/wireless/voltage_max
     chmod 0664 /sys/class/power_supply/wireless/voltage_max
-    chown vendor_pwric vendor_pwric /sys/kernel/debug/pmic-votable/CHG_DISABLE/force_val
-    chmod 0664 /sys/kernel/debug/pmic-votable/CHG_DISABLE/force_val
-    chown vendor_pwric vendor_pwric /sys/kernel/debug/pmic-votable/CHG_DISABLE/force_active
-    chmod 0664 /sys/kernel/debug/pmic-votable/CHG_DISABLE/force_active
-    chown vendor_pwric vendor_pwric /sys/kernel/debug/regulator/smb5-vconn/enable
-    chmod 0664 /sys/kernel/debug/regulator/smb5-vconn/enable
 
     chown root vendor_mod /sys/module/qpnp_smbcharger_mmi/parameters/eb_rechrg_start_soc
     chown root vendor_mod /sys/module/qpnp_smbcharger_mmi/parameters/eb_rechrg_stop_soc
@@ -423,22 +406,6 @@ service vendor.thermal-com /vendor/bin/thermal-engine-v2 --minimode
     socket thermal-recv-passive-client stream 0666 system oem_2907
     socket thermal-send-rule stream 0660 system oem_2907
     disabled
-
-# Override fwpath string when wifi tethering state is changed
-# The fwpath changes on different products, remember to overlay it in product overlay file
-on property:vendor.wifi.tethering=false
-    write /sys/module/wlan/parameters/sar_mhs disabled
-
-on property:vendor.wifi.tethering=true
-    write /sys/module/wlan/parameters/sar_mhs enabled
-
-# Override fwpath string when wpa_supplicant server state is changed
-# The fwpath changes on different products, remember to overlay it in product overlay file
-on property:vendor.wifi.station=true
-    write /sys/module/wlan/parameters/sar_sta enabled
-
-on property:vendor.wifi.station=false
-    write /sys/module/wlan/parameters/sar_sta disabled
 
 # IKSWQ-149109: Force shutter tone on Japan softbank carrier
 on property:ro.carrier=softbank

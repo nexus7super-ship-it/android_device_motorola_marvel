@@ -95,13 +95,6 @@ on early-boot
     # Disable bluetooth trigger kernel panic
     setprop persist.vendor.service.bdroid.ssrlvl 3
 
-on early-boot && property:ro.bootmode=mot-factory
-    chown vendor_tcmd vendor_tcmd /mnt/vendor/persist/camera/dualcal/dc_cali_data_main.bin
-    chown vendor_tcmd vendor_tcmd /mnt/vendor/persist/camera/dualcal/dc_cali_data_wide.bin
-
-on init && property:ro.bootmode=mot-factory && property:ro.product.device=marvel
-    write /sys/bus/platform/devices/c42d000.qcom,spmi:qcom,pmiv0104@8:eusb2-repeater@fd00/user_param_override "0x05,0x51,0x03,0x52,0x07,0x53,0x04,0x54,0x07,0x57"
-
 on boot
     # allow TCMD to access cci
     chmod 0660 /dev/cci_intf
@@ -190,9 +183,6 @@ on boot
     chmod 0660 /sys/class/capsense/enable
 
     restorecon /sys/bus/platform/devices/c300000.power-controller/aoss_send_message
-
-on boot && property:ro.vendor.build.motfactory=1
-    setprop gf.debug.dump_data 1
 
 service vendor.capsense_reset /vendor/bin/capsense_reset
    class core
