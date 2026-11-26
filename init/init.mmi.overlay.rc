@@ -1,8 +1,6 @@
 
 # This is for Moto rtwo device init rc file
 
-import /vendor/etc/init/hw/init.mmi.wifissr.rc
-
 on early-init && property:ro.boot.jdwp_enable=1
     setprop persist.debug.dalvik.vm.jdwp.enabled 1
 
