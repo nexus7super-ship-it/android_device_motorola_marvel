@@ -169,7 +169,6 @@ TARGET_KERNEL_EXT_MODULES += \
     motorola/drivers/misc/utag \
     motorola/drivers/mmi_qcom_minidump \
     motorola/drivers/moto_binder \
-    motorola/drivers/moto_f_usbnet \
     motorola/drivers/moto_mmap_fault \
     motorola/drivers/moto_netopt/con_dfpar \
     motorola/drivers/moto_reboot_reason \
@@ -177,7 +176,6 @@ TARGET_KERNEL_EXT_MODULES += \
     motorola/drivers/moto_swap5 \
     motorola/drivers/regulator/cam_aw37004 \
     motorola/drivers/regulator/cam_aw37004_2nd \
-    motorola/drivers/watchdogtest \
     motorola/drivers/wlan_antenna
 
 # Metadata

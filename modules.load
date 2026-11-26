@@ -260,9 +260,7 @@ utags.ko
 mmi_annotate.ko
 mmi_info.ko
 moto_reboot_reason.ko
-moto_f_usbnet.ko
 bm_adsp_ulog.ko
-watchdogtest.ko
 mmi_charger.ko
 mmi_qcom_minidump.ko
 mmi_relay.ko

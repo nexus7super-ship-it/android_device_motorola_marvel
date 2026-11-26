@@ -40,14 +40,8 @@ on property:sys.boot_completed=1 && property:ro.vendor.build.motfactory=1
     write /sys/class/power_supply/battery/device/factory_image_mode 1
     chown system system /sys/class/power_supply/battery/device/force_charger_suspend
 
-on property:ro.build.type=userdebug
-    insmod /vendor/lib/modules/watchdogtest.ko
-
 on init && property:ro.product.is_production=true
     write /sys/kernel/cnss/recovery 1
-
-on property:ro.build.type=userdebug
-    insmod /vendor/lib/modules/watchdogtest.ko
 
 on property:ro.boot.console="" && property:init.svc.console=running
     stop console
