@@ -72,4 +72,4 @@ PRODUCT_SOONG_NAMESPACES += \
     hardware/motorola
 
 # Inherit from the proprietary files makefile.
-$(call inherit-product-if-exists, vendor/motorola/marvel/marvel-vendor.mk)
+$(call inherit-product, vendor/motorola/marvel/marvel-vendor.mk)
