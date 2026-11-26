@@ -14,7 +14,6 @@ on fs
     insmod /vendor/lib/modules/mmi_annotate.ko
     insmod /vendor/lib/modules/mmi_info.ko
     insmod /vendor/lib/modules/mmi_relay.ko
-    insmod /vendor/lib/modules/wl2868c.ko
     insmod /vendor/lib/modules/sensors_class.ko
     insmod /vendor/lib/modules/awinic_sar.ko
     insmod /vendor/lib/modules/sx937x_sar.ko
@@ -277,12 +276,6 @@ on property:sys.usb.current_limit=1
 
 on property:sys.usb.current_limit=0
    write /sys/class/power_supply/battery/device/force_charger_suspend 0
-
-on property:vendor.uwb.service.ctrl=0
-    stop vendor.uwb_hal
-
-on property:vendor.uwb.service.ctrl=1
-    start vendor.uwb_hal
 
 on property:sys.boot_completed=1
     wait /sys/class/drm/card0-DSI-1/panelPcdCheck
