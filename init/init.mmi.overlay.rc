@@ -30,8 +30,6 @@ on post-fs && property:ro.boot.secure_hardware=0
         write /proc/con_dfpar/con_dfpar_enable 1
 
 on post-fs
-    start vendor.copy_qc_cert
-
     # Required by touchRec for write the touch data
     mkdir /data/vendor/touchrec 0773 input input
     chown input input /data/vendor/touchrec/bootindex
@@ -196,61 +194,13 @@ on boot
 on boot && property:ro.vendor.build.motfactory=1
     setprop gf.debug.dump_data 1
 
-service vendor.netconfig /vendor/bin/vendor_netconfig
-    class main
-    user root
-    group root system
-    oneshot
-    disabled
-
-on boot && property:ro.bootmode=mot-factory
-    start vendor.netconfig
-
-service vendor.start_dhrystone /vendor/bin/init.dhrystone.sh -d 300
-    class main
-    user root
-    group root system
-    oneshot
-    disabled
-
-service vendor.stop_dhrystone /vendor/bin/init.dhrystone.sh -s stop
-    class main
-    user root
-    group root system
-    oneshot
-    disabled
-
-on property:persist.vendor.dhrystone.status=0
-    start vendor.stop_dhrystone
-    start thermal-engine
-
-service vendor.mot_vsync_psd /vendor/bin/motpsd_qsh
-    class late_start
-    user root
-
 service vendor.capsense_reset /vendor/bin/capsense_reset
    class core
    user system
    group system input
    disabled
 
-on property:persist.vendor.dhrystone.status=1
-    stop thermal-engine
-    start vendor.start_dhrystone
-
-service vendor.copy_qc_cert /vendor/bin/copy_qc_cert.sh
-    class main
-    user system
-    group root system
-    oneshot
-    disabled
-
 service vendor.mmi-cap-sh /vendor/bin/init.mmi.cap.sh
-    class core
-    user root
-    oneshot
-
-service vendor.mmi-laser-sh /vendor/bin/init.mmi.laser.sh
     class core
     user root
     oneshot
@@ -343,10 +293,6 @@ on property:vendor.uwb.service.ctrl=0
 
 on property:vendor.uwb.service.ctrl=1
     start vendor.uwb_hal
-
-on boot && property:ro.product.is_production=false
-    # Start mmi_watchdog for stability
-    start vendor.mmi_watchdogd
 
 on property:sys.boot_completed=1
     wait /sys/class/drm/card0-DSI-1/panelPcdCheck

@@ -23,9 +23,6 @@ on early-init && property:ro.bootmode=mot-factory
 on early-init && property:ro.vendor.build.motfactory=1
     setprop ro.vendor.mot.factory true
 
-on early-init && property:ro.boot.mmi.bootlog=true
-    start mmi-bootlog-dmesg
-
 on early-init
     # Need to wait for platform path for UTAGs driver to succeed
     wait /dev/block/platform/soc/${ro.boot.bootdevice}/by-name/hw
@@ -70,7 +67,6 @@ on early-init
 on fs
     insmod /vendor/lib/modules/cci_intf.ko
     mkdir /mnt/vendor/persist/fps 0770 system system
-    exec_start vendor.ident-fps-sh
 
 on fs && property:ro.vendor.hw.modem_version=*
     # Super modem detection
@@ -331,36 +327,6 @@ on boot
    chown system system /sys/class/capsense/int_state
 
 
-service vendor.mmi-block-perm /vendor/bin/init.mmi.block_perm.sh
-    class main
-    user root
-    oneshot
-
-service vendor.pstore_annotate /vendor/bin/pstore_annotate.sh build
-    class main
-    user system
-    group log
-    oneshot
-
-service vendor.apanic_copy /vendor/bin/apanic_copy.sh
-    class late_start
-    group log
-    oneshot
-    disabled
-
-service vendor.mmi_watchdogd /vendor/bin/mmi_watchdogd
-    class core
-    priority -17
-    user root
-    group root system
-    disabled
-
-service vendor.bl_logs_copy /vendor/bin/apanic_copy.sh -i
-    class late_start
-    group log
-    oneshot
-    disabled
-
 on charger
     trigger early-fs
     trigger fs
@@ -376,12 +342,6 @@ on moto-charger
 
 on tks-charger && property:persist.sys.tksautoboot=1
     setprop sys.powerctl "reboot,tks-charger"
-
-service vendor.apanic_annotate /vendor/bin/apanic_save.sh build
-    class late_start
-    group log
-    oneshot
-    disabled
 
 service vendor.batt_health /vendor/bin/batt_health
     class late_start
@@ -407,61 +367,6 @@ on property:sys.boot_completed=1 && property:ro.vendor.zram.product_swapon=""
     swapon_all /vendor/etc/fstab.qcom
     write /proc/sys/vm/swappiness 100
     setprop sys.sysctl.swappiness 100
-
-on property:sys.boot_completed=1 && property:ro.vendor.bootreason=coldboot
-    start vendor.apanic_copy
-
-on property:ro.vendor.bootreason=watchdog
-    stop surfaceflinger
-    stop zygote
-    stop zygote_secondary
-    stop sensors
-    start vendor.apanic_annotate
-
-on property:ro.vendor.bootreason=pmic_watchdog
-    stop surfaceflinger
-    stop zygote
-    stop zygote_secondary
-    stop sensors
-    start vendor.apanic_annotate
-
-on property:ro.vendor.bootreason=kernel_panic
-    stop surfaceflinger
-    stop zygote
-    stop zygote_secondary
-    stop sensors
-    start vendor.apanic_annotate
-
-on property:ro.vendor.bootreason=hw_warmreset
-    stop surfaceflinger
-    stop zygote
-    stop zygote_secondary
-    stop sensors
-    start vendor.apanic_annotate
-
-on post-fs && property:ro.boot.force_aplogd_enable=1
-    setprop persist.vendor.log.aplogd.enable 1
-
-on property:persist.vendor.log.aplogd.enable=1
-    start vendor.aplogd
-
-on property:persist.vendor.log.aplogd.enable=0
-    stop vendor.aplogd
-
-service vendor.aplogd /vendor/bin/aplogd
-    class late_start
-    #user log
-    #group log system sdcard_rw sdcard_r media_rw mount
-    # The user and group definitions above are intentionally disabled and left
-    # only as documentation. It actually starts as root and immediately drops
-    # to log plus those groups after preserving CAP_SYS_ADMIN, which is required
-    # for kernel logging.
-    disabled
-
-# from P onwards aplogd cannot read vold.post_fs_data_done so a new property
-# shall be used to allow aplogd checking if FBE has finished /data decryption
-on property:vold.post_fs_data_done=*
-     setprop vendor.vold.post_fs_data_done ${vold.post_fs_data_done}
 
 service vendor.mmi-boot-sh /vendor/bin/init.mmi.boot.sh
     class core
@@ -506,43 +411,7 @@ service vendor.mbm_spy /vendor/bin/mbm_spy
 on property:sys.boot_completed=1
     start vendor.mbm_spy
 
-service vendor.utag_spy.ship_dirty /vendor/bin/utag_spy ship_dirty ${mot.oobe.rubbish.screenshot}
-    class late_start
-    user system
-    group system
-    oneshot
-    disabled
-
-on property:mot.oobe.rubbish.screenshot=1
-    start vendor.utag_spy.ship_dirty
-
-on init && property:ro.boot.mmi.bootlog=true
-    start mmi-bootlog-logcat
-    start mmi-bootlog
-
-on property:sys.boot_completed=1 && property:ro.boot.mmi.bootlog=true
-    stop mmi-bootlog-dmesg
-    stop mmi-bootlog-logcat
-    stop mmi-bootlog
-
-service vendor.hw_revs /vendor/bin/hardware_revisions.sh
-    class late_start
-    user system
-    group system
-    oneshot
-
 service vendor.mmi-touch-sh /vendor/bin/init.mmi.touch.sh
-    class core
-    user root
-    oneshot
-
-service vendor.touchUpg /vendor/bin/touchUpg
-    class core
-    user root
-    oneshot
-    disabled
-
-service vendor.mmi-display-sh /vendor/bin/init.mmi.display.sh
     class core
     user root
     oneshot
@@ -556,33 +425,6 @@ service vendor.oem-hw-sh /vendor/bin/init.oem.hw.sh
 service vendor.oem-super-image-detector-sh /vendor/bin/init.oem.hw.sh -M
     class core
     user root
-    oneshot
-    disabled
-
-service vendor.ident-fps-sh /vendor/bin/init.oem.fingerprint.sh
-    class core
-    user root
-    group drmrpc system
-    oneshot
-    disabled
-
-service vendor.hal-fps-sh /vendor/bin/init.oem.fingerprint2.sh
-    class late_start
-    user root
-    group system
-    oneshot
-
-service fpc_ident /vendor/bin/hw/fpc_ident
-    class late_start
-    user system
-    group system
-    oneshot
-    disabled
-
-service egis_ident /vendor/bin/hw/egis_ident
-    class late_start
-    user system
-    group system
     oneshot
     disabled
 
