@@ -230,8 +230,8 @@ on property:sys.boot_completed=1
     chown vendor_tcmd system /sys/class/power_supply/battery/device/force_charging_enable
 
     # Set adaptive charging perms for HAL
-    chown system system /sys/module/qpnp_adaptive_charge/parameters/upper_limit
-    chown system system /sys/module/qpnp_adaptive_charge/parameters/lower_limit
+    chown system system /sys/module/qpnp_adaptive_charge/parameters/charging_enabled
+    chmod 0660 /sys/module/qpnp_adaptive_charge/parameters/charging_enabled
 
     # Add for laser sensor
     chown system /sys/devices/virtual/laser/stmvl53l1/do_flush
