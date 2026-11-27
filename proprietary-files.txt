@@ -25,6 +25,8 @@ vendor/etc/acdbdata/nn_ns_models/fai__2.7.8_0.0__3.0.0_0.0__3.1.1_0.0__3.2.0_0.1
 vendor/etc/acdbdata/nn_ns_models/fai__2.9.0_1.0__3.0.0_0.0__3.1.1_0.0__3.2.0_0.1__eai_3.4_enpuv4.pmd
 vendor/etc/acdbdata/nn_ns_models/fai__2.9.2_0.0__3.0.0_0.0__3.1.1_0.0__3.2.0_0.1__eai_3.4_enpuv4.pmd
 vendor/etc/acdbdata/nn_ns_models/fai__2.9.2_1.0__3.0.0_0.0__3.1.1_0.0__3.2.0_0.0__eai_3.4_enpuv4.pmd
+vendor/etc/acdbdata/nn_ns_models/fai__4.8.12_0.0__3.0.0_0.0__3.1.2_0.0__3.2.0_0.1__eai_3.4_enpuv4.pmd
+vendor/etc/acdbdata/nn_ns_models/fai__4.8.14_0.0__3.0.0_0.0__3.1.2_0.0__3.2.0_0.1__eai_3.4_enpuv4.pmd
 vendor/etc/acdbdata/nn_ns_models/fai__4.8.2_0.0__3.0.0_0.0__3.1.1.0_0.0__3.2.0_0.0__eai_2.7_enpu_v3.pmd
 vendor/etc/acdbdata/nn_ns_models/fai__4.8.3_0.0__3.0.0_0.0__3.1.0_0.0__3.2.0_0.0__eai_2.10_enpuv3.pmd
 vendor/etc/acdbdata/nn_ns_models/fai__4.8.4_0.0__3.0.0_0.0__3.1.1_0.0__3.2.0_0.1__eai_3.0_enpuv4.pmd
@@ -33,6 +35,10 @@ vendor/etc/acdbdata/nn_ns_models/fai__8.0.2_0.0__3.0.0_0.0__3.1.1_0.0__3.2.0_0.1
 vendor/etc/acdbdata/nn_vad_models/fai__3.0.0_0.0__eai_1.36_enpu2.pmd
 vendor/etc/acdbdata/nn_vad_models/fai__3.0.0_0.0__eai_2.10_enpuv3.pmd
 vendor/etc/acdbdata/nn_vad_models/fai__3.0.0_0.0__eai_3.4_enpuv4.pmd
+vendor/etc/acdbdata/volcano_mtp/MTP_acdb_cal.acdb
+vendor/etc/acdbdata/volcano_mtp/MTP_workspaceFileXml.qwsp
+vendor/etc/acdbdata/volcano_mtp_wsa883x_retin/MTP_acdb_cal.acdb
+vendor/etc/acdbdata/volcano_mtp_wsa883x_retin/MTP_workspaceFileXml.qwsp
 
 # ADSP
 vendor/bin/adsprpcd
@@ -48,6 +54,7 @@ vendor/lib/rfsa/adsp/libQnnHtpV73.so
 vendor/lib/rfsa/adsp/libQnnHtpV73Skel.so
 vendor/lib/rfsa/adsp/libSnpeHtpV73Skel.so
 vendor/lib/rfsa/adsp/libadsp_jpege_skel.so
+vendor/lib/rfsa/adsp/libarc_htp_driver_skel.so
 vendor/lib/rfsa/adsp/libbitml_nsp_skel.so
 vendor/lib/rfsa/adsp/libdsp_streamer_binning.so
 vendor/lib/rfsa/adsp/libhdr_skel.so
@@ -67,6 +74,7 @@ vendor/lib64/libtensorflowlite_c.so:vendor/lib64/libtensorflowlite_c_vendor.so;F
 vendor/etc/aualgo/ainr_tfv2.dat
 vendor/etc/aualgo/aualgo_ainr.conf
 vendor/etc/aualgo/aualgo_arp.conf
+vendor/etc/aualgo/aualgo_comp_azs.conf
 
 # Audio - radar
 vendor/lib64/hw/audio_radar.primary.default.so
@@ -197,6 +205,8 @@ vendor/lib64/hw/camera.qcom.milos.so
 vendor/lib64/hw/camera.qcom.so
 vendor/lib64/hw/com.qti.chi.offline.so
 vendor/lib64/hw/com.qti.chi.override.so
+vendor/lib64/libBSTHDRDETECT.so
+vendor/lib64/libBSTMultiExpoGainHDR.so
 vendor/lib64/libPlatformValidatorShared.so
 vendor/lib64/libSNPE.so
 vendor/lib64/libSnpeHtpPrepare.so
@@ -208,6 +218,7 @@ vendor/lib64/libanc_hdr_adapter_front_main.so
 vendor/lib64/libanc_hdr_adapter_rear_main.so
 vendor/lib64/libanc_hdr_adapter_rear_uw.so
 vendor/lib64/libarcsoft_chi_utils.so
+vendor/lib64/libarcsoft_mcxmflpolicy_triple.so
 vendor/lib64/libarcsoft_portrait_distortion_correction.so
 vendor/lib64/libarcsoft_qnnhtp.so
 vendor/lib64/libarcsoft_triple_sat.so
@@ -221,6 +232,7 @@ vendor/lib64/libchilog.so
 vendor/lib64/libcom.qti.chinodeutils.so
 vendor/lib64/libcommonchiutils.so
 vendor/lib64/libhdr10plus.so
+vendor/lib64/libhdr_impl.so
 vendor/lib64/libhme.so
 vendor/lib64/libiccprofile.so
 vendor/lib64/libipebpsstriping.so
@@ -231,6 +243,7 @@ vendor/lib64/libjpege.so
 vendor/lib64/libmctfengine_stub.so
 vendor/lib64/libmfGhostDetection.so
 vendor/lib64/libmfec.so
+vendor/lib64/libmlremosaicsnapshot.so
 vendor/lib64/libmmcamera_bestats.so
 vendor/lib64/libmmcamera_cac.so
 vendor/lib64/libmmcamera_lscv35.so
@@ -281,6 +294,8 @@ vendor/lib64/libcamxtintlessalgo.so
 # Camera - Components
 vendor/lib64/camera/components/com.arcsoft.node.dc_capture.so
 vendor/lib64/camera/components/com.arcsoft.node.smooth_transition.so
+vendor/lib64/camera/components/com.bst.node.hdrdetect.so
+vendor/lib64/camera/components/com.bst.node.yuvhdr.so
 vendor/lib64/camera/components/com.qti.eisv2.so
 vendor/lib64/camera/components/com.qti.eisv3.so
 vendor/lib64/camera/components/com.qti.hvx.addconstant.so
@@ -303,6 +318,7 @@ vendor/lib64/camera/components/com.qti.node.hdr10pgen.so
 vendor/lib64/camera/components/com.qti.node.hdr10phist.so
 vendor/lib64/camera/components/com.qti.node.memcpy.so
 vendor/lib64/camera/components/com.qti.node.ml.so
+vendor/lib64/camera/components/com.qti.node.mlinference.so
 vendor/lib64/camera/components/com.qti.node.muxer.so
 vendor/lib64/camera/components/com.qti.node.remosaic.so
 vendor/lib64/camera/components/com.qti.node.seg.so
@@ -341,14 +357,23 @@ vendor/lib64/camera/components/com.qtistatic.stats.aec.so
 vendor/lib64/camera/components/com.qtistatic.stats.af.so
 vendor/lib64/camera/components/com.qtistatic.stats.awb.so
 vendor/lib64/camera/components/com.qtistatic.stats.pdlib.so
+vendor/lib64/camera/components/com.vidhance.node.gme.so
+vendor/lib64/camera/components/com.vidhance.node.preview.so
 vendor/lib64/camera/components/com.vidhance.node.processing.so
+vendor/lib64/camera/components/com.vidhance.node.video.so
 vendor/lib64/camera/components/libdepthmapwrapper_secure.so
 
 # Camera - etc
+vendor/etc/bstconfig/bstai_hdr
+vendor/etc/bstconfig/hdrcfg.cfg
 vendor/etc/camera/aec_golden_tele.bin
 vendor/etc/camera/aec_golden_wide.bin
+vendor/etc/camera/aec_golden_wide_2nd.bin
+vendor/etc/camera/arcsoft_calibration_u_dc.bin
+vendor/etc/camera/arcsoft_calibration_u_dc_2nd.bin
 vendor/etc/camera/dual_golden_tele.bin
 vendor/etc/camera/dual_golden_wide.bin
+vendor/etc/camera/dual_golden_wide_2nd.bin
 vendor/etc/camera/mot_engine_config.bin
 vendor/etc/camera/vidhance.lic
 vendor/etc/camera/vidhance_calibration
@@ -404,11 +429,59 @@ vendor/firmware/CAMERA_ICP.mbn
 vendor/firmware/CAMERA_ICP.mdt
 vendor/firmware/CAMERA_ICP_170.elf
 
+# Camera - sensors
+vendor/firmware/mot_dw9784_tele.prog
+vendor/lib64/camera/com.mot.eeprom.mot_gt24p128g_gc13b0_eeprom.so
+vendor/lib64/camera/com.mot.eeprom.mot_gt24p128g_imx896_eeprom.so
+vendor/lib64/camera/com.mot.eeprom.mot_gt24p128g_imx917_eeprom.so
+vendor/lib64/camera/com.mot.eeprom.mot_gt24p128g_s5kjns_eeprom.so
+vendor/lib64/camera/com.mot.eeprom.mot_gt24p128g_s5kjns_uw_eeprom.so
+vendor/lib64/camera/com.mot.eeprom.mot_gt24p64e_gc13a2_eeprom.so
+vendor/lib64/camera/com.mot.eeprom.mot_gt24p64e_gc32e1_eeprom.so
+vendor/lib64/camera/com.qti.ois.mot_dw9784_tele.so
+vendor/lib64/camera/com.qti.sensor.mot_gc13a2.so
+vendor/lib64/camera/com.qti.sensor.mot_gc13b0.so
+vendor/lib64/camera/com.qti.sensor.mot_gc32e1.so
+vendor/lib64/camera/com.qti.sensor.mot_imx896.so
+vendor/lib64/camera/com.qti.sensor.mot_imx917.so
+vendor/lib64/camera/com.qti.sensor.mot_s5kjns.so
+vendor/lib64/camera/com.qti.sensor.mot_s5kjns_uw.so
+vendor/lib64/camera/com.qti.sensormodule.mot_marvel_gc13a2_ofilm.bin
+vendor/lib64/camera/com.qti.sensormodule.mot_marvel_gc13b0_qtech.bin
+vendor/lib64/camera/com.qti.sensormodule.mot_marvel_gc32e1_qtech.bin
+vendor/lib64/camera/com.qti.sensormodule.mot_marvel_imx896_qtech.bin
+vendor/lib64/camera/com.qti.sensormodule.mot_marvel_imx917_qtech.bin
+vendor/lib64/camera/com.qti.sensormodule.mot_marvel_s5kjns_ofilm.bin
+vendor/lib64/camera/com.qti.sensormodule.mot_marvel_s5kjns_uw_ofilm.bin
+vendor/lib64/camera/fdconfigpreview.mot_gc13a2.bin
+vendor/lib64/camera/fdconfigpreview.mot_gc13b0.bin
+vendor/lib64/camera/fdconfigpreview.mot_gc32e1.bin
+vendor/lib64/camera/fdconfigpreview.mot_imx896.bin
+vendor/lib64/camera/fdconfigpreview.mot_imx917.bin
+vendor/lib64/camera/fdconfigpreview.mot_s5kjns.bin
+vendor/lib64/camera/fdconfigpreview.mot_s5kjns_uw.bin
+vendor/lib64/camera/fdconfigvideo.mot_gc13a2.bin
+vendor/lib64/camera/fdconfigvideo.mot_gc13b0.bin
+vendor/lib64/camera/fdconfigvideo.mot_gc32e1.bin
+vendor/lib64/camera/fdconfigvideo.mot_imx896.bin
+vendor/lib64/camera/fdconfigvideo.mot_imx917.bin
+vendor/lib64/camera/fdconfigvideo.mot_s5kjns.bin
+vendor/lib64/camera/fdconfigvideo.mot_s5kjns_uw.bin
+
 # Camera - tuned
 vendor/lib64/camera/com.qti.tuned.default.bin
+vendor/lib64/camera/com.qti.tuned.mot_marvel_gc13a2.bin
+vendor/lib64/camera/com.qti.tuned.mot_marvel_gc13b0.bin
+vendor/lib64/camera/com.qti.tuned.mot_marvel_gc32e1.bin
+vendor/lib64/camera/com.qti.tuned.mot_marvel_imx896.bin
+vendor/lib64/camera/com.qti.tuned.mot_marvel_imx917.bin
+vendor/lib64/camera/com.qti.tuned.mot_marvel_imx917_high.bin
+vendor/lib64/camera/com.qti.tuned.mot_marvel_s5kjns.bin
+vendor/lib64/camera/com.qti.tuned.mot_marvel_s5kjns_uw.bin
 
 # CapSense
 vendor/bin/capsense_reset
+vendor/firmware/aw963xx_reg_0.bin
 
 # CDSP
 vendor/bin/cdsprpcd
@@ -566,11 +639,26 @@ vendor/lib64/libtinyxml2_1.so
 vendor/lib64/libvmfilexfer.so
 
 # Display calibration data
+vendor/etc/display/panel_mipi_mot_vid_boe_1272p_dsc_678_144hz_C3D_cali_p3.txt
+vendor/etc/display/panel_mipi_mot_vid_boe_1272p_dsc_678_144hz_C3D_cali_pcc.txt
+vendor/etc/display/panel_mipi_mot_vid_boe_1272p_dsc_678_144hz_C3D_cali_srgb.txt
+vendor/etc/display/panel_mipi_mot_vid_csot_1272p_dsc_678_144hz_C3D_cali_p3.txt
+vendor/etc/display/panel_mipi_mot_vid_csot_1272p_dsc_678_144hz_C3D_cali_pcc.txt
+vendor/etc/display/panel_mipi_mot_vid_csot_1272p_dsc_678_144hz_C3D_cali_srgb.txt
+vendor/etc/display/panel_mipi_mot_vid_tm_1272p_dsc_678_144hz_C3D_cali_p3.txt
+vendor/etc/display/panel_mipi_mot_vid_tm_1272p_dsc_678_144hz_C3D_cali_pcc.txt
+vendor/etc/display/panel_mipi_mot_vid_tm_1272p_dsc_678_144hz_C3D_cali_srgb.txt
+vendor/etc/display/qdcm_calib_data_mipi_mot_vid_boe_1272p_dsc_678_144hz.json
+vendor/etc/display/qdcm_calib_data_mipi_mot_vid_csot_1272p_dsc_678_144hz.json
+vendor/etc/display/qdcm_calib_data_mipi_mot_vid_tm_1272p_dsc_678_144hz.json
 vendor/etc/display/qdcm_calib_data_mipi_mot_video_dummy_qhd.json
 
 # Display postprocessing
 vendor/bin/hw/vendor.qti.hardware.display.color-service
 vendor/bin/qdcmss
+vendor/etc/display/FOSSConfig.xml
+vendor/etc/display/SVIConfig.xml
+vendor/etc/display/moto_stc_profile.xml
 vendor/etc/init/qdcmss.rc
 vendor/etc/init/vendor.qti.hardware.display.color-service.rc
 vendor/etc/snapdragon_color_libs_config.xml
@@ -584,6 +672,7 @@ vendor/lib64/libqdcm-json-mode-parser.so
 vendor/lib64/libqdcm-mode-parser.so
 vendor/lib64/libsnapdragoncolor-manager.so
 vendor/lib64/libsnapdragoncolor-qdcm.so
+vendor/lib64/libstcMotoColor.so
 vendor/lib64/vendor.display.color@1.0.so
 vendor/lib64/vendor.display.color@1.1.so
 vendor/lib64/vendor.display.color@1.2.so
@@ -598,7 +687,6 @@ system_ext/etc/dpm/dpm.conf
 system_ext/etc/init/dpmd.rc
 system_ext/etc/permissions/com.qti.dpmframework.xml
 system_ext/etc/permissions/dpmapi.xml
-system_ext/etc/seccomp_policy/tcmd.policy
 system_ext/framework/com.qti.dpmframework.jar
 system_ext/framework/dpmapi.jar
 system_ext/lib64/com.qualcomm.qti.dpm.api@1.0.so
@@ -686,6 +774,7 @@ vendor/bin/hw/android.hardware.gnss-aidl-service-qti
 vendor/bin/loc_launcher
 vendor/bin/lowi-server
 vendor/bin/xtra-daemon
+vendor/etc/apdr.conf
 vendor/etc/init/android.hardware.gnss-aidl-service-qti.rc
 vendor/etc/init/loc-launcher.rc
 vendor/etc/vintf/manifest/android.hardware.gnss-aidl-service-qti.xml
@@ -820,6 +909,9 @@ vendor/bin/system_dlkm_modprobe.sh
 vendor/bin/vendor_modprobe.sh
 vendor/etc/init/hw/init.qti.kernel.rc
 
+# Keylayout
+vendor/usr/keylayout/goodix_ts.kl
+
 # Keymaster
 vendor/bin/hw/android.hardware.keymaster@4.0-service-qti
 vendor/lib64/libkeymasterdeviceutils.so
@@ -851,10 +943,6 @@ vendor/bin/init.qti.media.sh
 vendor/etc/init/init.qti.media.rc
 vendor/etc/init/vendor.qti.media.c2@1.0-service.rc
 vendor/etc/init/vendor.qti.media.c2audio@1.0-service.rc
-vendor/etc/media_codecs_performance_volcano_v1.xml
-vendor/etc/media_codecs_volcano_v1.xml
-vendor/etc/media_profiles_volcano_v1.xml
-vendor/etc/media_volcano_v1/video_system_specs.json
 vendor/etc/seccomp_policy/codec2.vendor.base-arm64.policy
 vendor/etc/seccomp_policy/codec2.vendor.ext-arm64.policy
 vendor/etc/vintf/manifest/c2_manifest_vendor_audio.xml
@@ -888,13 +976,38 @@ vendor/lib64/libvideoutils.so
 vendor/lib64/qti.video.utils.videobufferlayout.so
 
 # Media configs
+vendor/etc/media_codecs.xml
+vendor/etc/media_codecs_performance_volcano_qv0.xml
+vendor/etc/media_codecs_performance_volcano_v0.xml
+vendor/etc/media_codecs_performance_volcano_v1.xml
+vendor/etc/media_codecs_performance_volcano_v2.xml
+vendor/etc/media_codecs_performance_volcano_v3.xml
+vendor/etc/media_codecs_volcano_qv0.xml
+vendor/etc/media_codecs_volcano_v0.xml
+vendor/etc/media_codecs_volcano_v1.xml
+vendor/etc/media_codecs_volcano_v2.xml
+vendor/etc/media_codecs_volcano_v3.xml
+vendor/etc/media_profiles.xml
 vendor/etc/media_profiles_V1_0.xml
+vendor/etc/media_profiles_volcano_qv0.xml
+vendor/etc/media_profiles_volcano_v0.xml
+vendor/etc/media_profiles_volcano_v1.xml
+vendor/etc/media_profiles_volcano_v2.xml
+vendor/etc/media_profiles_volcano_v3.xml
+vendor/etc/media_volcano_qv0/video_system_specs.json
+vendor/etc/media_volcano_v0/video_system_specs.json
+vendor/etc/media_volcano_v1/video_system_specs.json
+vendor/etc/media_volcano_v2/video_system_specs.json
+vendor/etc/media_volcano_v3/video_system_specs.json
 
 # Mink-Lowi Interface daemon
 vendor/bin/mlid
 vendor/lib64/libminksocket_vendor.so
 
-# MotCamera4
+# Moto Permissions
+product/etc/permissions/com.motorola.moto-uirefresh.xml
+
+# Motorola framework
 system/app/MotoSignatureApp/MotoSignatureApp.apk;PRESIGNED
 system/etc/permissions/com.motorola.motosignature.xml
 system/etc/permissions/moto-core_services.xml
@@ -904,9 +1017,6 @@ system/framework/moto-core_services.jar
 system/framework/moto-settings.jar
 system_ext/bin/motsettings
 system_ext/priv-app/MotorolaSettingsProvider/MotorolaSettingsProvider.apk
-
-# Moto Permissions
-product/etc/permissions/com.motorola.moto-uirefresh.xml
 
 # Neural networks
 vendor/lib64/libQnnChrometraceProfilingReader.so
@@ -1096,6 +1206,7 @@ system_ext/etc/qspa/qspa_default.rc
 # QSPM
 vendor/bin/vendor.qti.qspmhal-service
 vendor/etc/init/vendor.qti.qspmhal-service.rc
+vendor/etc/qspm/com.google.android.apps.maps-gpu
 vendor/etc/seccomp_policy/qspm.policy
 vendor/etc/vintf/manifest/vendor.qti.qspmhal-service.xml
 vendor/lib64/libqspm-mem-utils-vendor.so
@@ -1124,6 +1235,7 @@ vendor/bin/shsusrd
 vendor/bin/tftp_server
 vendor/bin/tlpd
 vendor/etc/data/dsi_config.xml
+vendor/etc/data/tlpd_oem_config.xml
 vendor/etc/init/dataadpl.rc
 vendor/etc/init/dataqti.rc
 vendor/etc/init/dlsc.rc
@@ -1134,6 +1246,16 @@ vendor/etc/init/shsusrd.rc
 vendor/etc/init/tlpd.rc
 vendor/etc/init/vendor.qti.rmt_storage.rc
 vendor/etc/init/vendor.qti.tftp.rc
+vendor/etc/motorola/mdmctbk/apemeab_ctbk_cfg.xml
+vendor/etc/motorola/mdmctbk/apemeabpsm_ctbk_cfg.xml
+vendor/etc/motorola/mdmctbk/apemeap_ctbk_cfg.xml
+vendor/etc/motorola/mdmctbk/apemeappsm_ctbk_cfg.xml
+vendor/etc/motorola/mdmctbk/ctbk_cfg.xml
+vendor/etc/motorola/mdmctbk/in_ctbk_cfg.xml
+vendor/etc/motorola/mdmctbk/jp_ctbk_cfg.xml
+vendor/etc/motorola/mdmctbk/latambrb_ctbk_cfg.xml
+vendor/etc/motorola/mdmctbk/latambrp_ctbk_cfg.xml
+vendor/etc/motorola/mdmctbk/retin_apemeabpsm_ctbk_cfg.xml
 vendor/etc/qcril_database/upgrade/ecc/mot_generated_ecc_qcrildb.sql;FILEGROUP=proprietary_rildb_ecc_sql_files
 vendor/etc/seccomp_policy/qcrilnr@2.0.policy
 vendor/etc/seccomp_policy/qms.policy
@@ -1415,15 +1537,35 @@ vendor/lib64/libruy_vendor.so
 vendor/lib64/libtextclassifier_hash_vendor.so
 vendor/lib64/libtflite_vendor.so
 vendor/lib64/motorola.hardware.sensors-V1-ndk_platform.so
+vendor/lib64/panel_als_comp_filter_marvel.so
 vendor/lib64/sensors.moto.so
 
 # Sensors configs
 vendor/etc/sensors/als_comp_config.xml
+vendor/etc/sensors/als_comp_tf_boe.config
+vendor/etc/sensors/als_comp_tf_boe_dc_on.config
 vendor/etc/sensors/als_comp_tf_csot.config
+vendor/etc/sensors/als_comp_tf_csot_dc_on.config
+vendor/etc/sensors/als_comp_tf_tm.config
+vendor/etc/sensors/als_comp_tf_tm_dc_on.config
+vendor/etc/sensors/config/marvel_icm456xx_0.json
+vendor/etc/sensors/config/marvel_mmc56x3x_0.json
+vendor/etc/sensors/config/marvel_qmc6308_0.json
+vendor/etc/sensors/config/marvel_qmc6308_0_dvt1.json
+vendor/etc/sensors/config/marvel_stk3bfx_0.json
+vendor/etc/sensors/config/marvel_stk3bfx_0_csot_always.json
+vendor/etc/sensors/config/marvel_stk3bfx_0_dvt2.json
+vendor/etc/sensors/config/marvel_stk6b9x_0.json
+vendor/etc/sensors/config/milos_default_sensors.json
+vendor/etc/sensors/config/milos_irq.json
+vendor/etc/sensors/config/milos_power_0.json
 vendor/etc/sensors/config/mot_camgest.json
 vendor/etc/sensors/config/mot_chopchop.json
+vendor/etc/sensors/config/mot_drop.json
 vendor/etc/sensors/config/mot_ftm.json
 vendor/etc/sensors/config/mot_ltv.json
+vendor/etc/sensors/config/mot_ois_manager.json
+vendor/etc/sensors/config/mot_stowed.json
 vendor/etc/sensors/config/mot_tap.json
 vendor/etc/sensors/config/mot_vsync_psd.json
 vendor/etc/sensors/config/qsh_ble.json
@@ -1490,8 +1632,12 @@ vendor/etc/init/init.time_daemon.rc
 vendor/lib64/libtime_genoff.so
 
 # Touchscreen firmware
+vendor/firmware/boe_goodix_cfg_group.bin
+vendor/firmware/boe_goodix_firmware.bin
 vendor/firmware/csot_goodix_cfg_group.bin
+vendor/firmware/csot_goodix_firmware.bin
 vendor/firmware/tm_goodix_cfg_group.bin
+vendor/firmware/tm_goodix_firmware.bin
 
 # Trusted Execution Environment connector
 vendor/lib64/libGPMTEEC_vendor.so
@@ -1534,7 +1680,7 @@ vendor/bin/cnss-daemon
 vendor/etc/init/init.vendor.wlan.rc
 
 # WiFi Display (system)
-system/framework/WfdCommon.jar;BOOT_JAR
+system/framework/WfdCommon.jar;BOOT_JAR|27251f8421652af8abffb1f3fd9449fe0ec64ee5|6d1f1d953c48a414e978263256e2ed3aec1580b7
 system_ext/bin/wfdservice64
 system_ext/etc/init/wfdservice.rc
 system_ext/etc/permissions/wfd-system-ext-privapp-permissions-qti.xml
@@ -1567,6 +1713,7 @@ vendor/bin/wfdhdcphalservice
 vendor/bin/wfdvndservice
 vendor/bin/wifidisplayhalservice
 vendor/etc/ArmHDCP_QTI_Android.cfg
+vendor/etc/DxHDCP.cfg
 vendor/etc/init/android.hardware.drm@1.1-service.wfdhdcp.rc
 vendor/etc/init/com.qualcomm.qti.wifidisplayhal@1.0-service.rc
 vendor/etc/init/wfdvndservice.rc
