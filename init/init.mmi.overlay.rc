@@ -8,6 +8,9 @@ on late-init
     exec u:r:vendor_modprobe:s0 -- /vendor/bin/modprobe -a -d /vendor/lib/modules moto_swap5 mmi_lpm_dbg
 
 on fs
+    # Blocklisted in modules.blocklist, loaded here like on stock
+    exec u:r:vendor_modprobe:s0 -- /vendor/bin/modprobe -a -d /vendor/lib/modules goodix_brl_mmi
+
     #zram wb
     mount_all /vendor/etc/fstab.qcom.zram --early
 
