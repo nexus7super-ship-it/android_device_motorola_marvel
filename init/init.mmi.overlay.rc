@@ -15,11 +15,6 @@ on post-fs && property:ro.boot.secure_hardware=0
         write /proc/con_dfpar/con_dfpar_enable 1
 
 on post-fs
-    chown input input /data/vendor/touchrec/bootindex
-    chown input input /data/vendor/touchrec/lastbootuuid
-    chown input input /data/vendor/touchrec/touch_data.txt
-    chmod 0664 /data/vendor/touchrec/touch_data.txt
-    chmod 0664 /data/vendor/touchrec/raw_data.bin
     chown root input /sys/class/sensors/dt-gesture/enable
     chmod 0660 /sys/class/sensors/dt-gesture/enable
     chown root input /sys/class/sensors/dt-gesture/poll_delay
