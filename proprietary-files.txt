@@ -1629,6 +1629,8 @@ vendor/lib64/liblmthermallistner.so
 vendor/lib64/libthermalclient.so
 
 # Thermal engine - configs
+vendor/etc/thermal-engine-marvel-mini.conf
+vendor/etc/thermal-engine-marvel.conf
 vendor/etc/thermal-engine.conf
 
 # Time services
