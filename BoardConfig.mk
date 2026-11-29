@@ -82,8 +82,7 @@ BOARD_BOOTCONFIG := \
     androidboot.hypervisor.protected_vm.supported=false \
     androidboot.load_modules_parallel=true \
     androidboot.memcg=1 \
-    androidboot.usbcontroller=a600000.dwc3 \
-    androidboot.vendor.qspa=true
+    androidboot.usbcontroller=a600000.dwc3
 
 # volcano uses the pineapple vendor config
 TARGET_KERNEL_SOURCE := kernel/motorola/sm7635
