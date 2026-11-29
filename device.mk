@@ -58,7 +58,6 @@ PRODUCT_PACKAGES += \
 
 PRODUCT_PACKAGES += \
     audio.bluetooth.default \
-    audio.primary.volcano \
     audio.r_submix.default \
     audio.usb.default \
     sound_trigger.primary.volcano
