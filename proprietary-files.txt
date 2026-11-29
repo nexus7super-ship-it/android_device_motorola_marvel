@@ -1452,7 +1452,7 @@ system_ext/lib64/vendor.qti.ImsRtpService-V2-ndk.so
 system_ext/lib64/vendor.qti.ims.datachannelservice-V3-ndk.so
 system_ext/lib64/vendor.qti.imsrtpservice@3.0.so
 system_ext/lib64/vendor.qti.imsrtpservice@3.1.so
-system_ext/priv-app/ims/ims.apk;REQUIRED=QtiTelephonyCompat
+system_ext/priv-app/ims/ims.apk;REQUIRED=QtiTelephonyCompat|ca097b8ad8c6ba17d5b5cb4e85e7ff01966c090e|ca027a8fd717f8c9e0044f45ad74afa98f7a52e1
 
 # RIL - system_ext
 system_ext/etc/permissions/qcrilhook.xml
