@@ -124,9 +124,6 @@ on boot
     setprop ro.vendor.oem.manufacturer ${ro.product.vendor.manufacturer}
     setprop ro.vendor.oem.serialno ${ro.serialno}
 
-    # Set cores group
-    setprop ro.vendor.cpu_topology 0-2,3-6,7
-
     # change permission for capsensor
     chown system system /sys/class/capsense/reset
     chown system system /sys/class/capsense/int_state
