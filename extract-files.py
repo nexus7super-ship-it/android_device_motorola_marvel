@@ -67,6 +67,8 @@ blob_fixups: blob_fixups_user_type = {
         'vendor/lib64/libqms_client.so',
     ): blob_fixup()
         .add_needed('libbinder_shim.so'),
+    'vendor/etc/media_codecs_volcano_v1.xml': blob_fixup()
+        .regex_replace('.*media_codecs_dolby_audio.xml.*\n', ''),
     'vendor/etc/public.libraries.txt': blob_fixup()
         .regex_replace('libqti-perfd-client.so\n', ''),
     'vendor/etc/seccomp_policy/wfdhdcphalservice.policy': blob_fixup()
