@@ -327,9 +327,6 @@ ro.vendor.sensors.front_light_compensate=true
 ro.vendor.sensors.glance_approach=false
 ro.vendor.sensors.led_interfere_rear_light=true
 
-# SSR
-persist.vendor.ssr.restart_level=ALL_ENABLE
-
 # USB
 sys.usb.mtp.batchcancel=1
 vendor.usb.controller=a600000.dwc3

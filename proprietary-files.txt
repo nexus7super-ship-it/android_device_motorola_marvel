@@ -1608,7 +1608,6 @@ vendor/etc/ssg/tz_whitelist.json
 
 # SSR
 vendor/bin/ssr_diag
-vendor/bin/ssr_setup
 vendor/bin/subsystem_ramdump
 
 # Synx
