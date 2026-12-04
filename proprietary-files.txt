@@ -1057,6 +1057,10 @@ vendor/lib64/libhta_hexagon_runtime_qnn.so;FIX_SONAME
 
 # NFC - configs
 vendor/etc/libnfc-nci.conf
+vendor/etc/libnfc-nxp-PN560.conf
+vendor/etc/libnfc-nxp-SN220E.conf
+vendor/etc/libnfc-nxp-SN220P.conf
+vendor/etc/libnfc-nxp.conf
 
 # NFC firmware
 vendor/lib64/libpn560_fw.so

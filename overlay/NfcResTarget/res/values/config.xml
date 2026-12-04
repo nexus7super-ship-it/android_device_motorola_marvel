@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     SPDX-FileCopyrightText: The LineageOS Project
+     SPDX-License-Identifier: Apache-2.0
+-->
+<resources>
+    <!-- NFC antenna location in mm, values from stock NfcMarvelOverlay -->
+    <integer-array name="antenna_x">
+        <item>18</item>
+    </integer-array>
+    <integer-array name="antenna_y">
+        <item>131</item>
+    </integer-array>
+    <integer name="device_height">163</integer>
+    <integer name="device_width">76</integer>
+
+    <!-- Allow requiring an unlocked device for NFC, as on stock -->
+    <bool name="enable_secure_nfc_support">true</bool>
+</resources>
