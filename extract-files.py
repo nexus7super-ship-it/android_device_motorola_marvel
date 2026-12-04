@@ -67,6 +67,14 @@ blob_fixups: blob_fixups_user_type = {
         'vendor/lib64/libqms_client.so',
     ): blob_fixup()
         .add_needed('libbinder_shim.so'),
+    (
+        'vendor/bin/hw/android.hardware.biometrics.fingerprint-service-rbs',
+        'vendor/bin/hw/android.hardware.biometrics.fingerprint@2.1-goodixservice',
+        'vendor/lib64/libgf_hal.so',
+    ): blob_fixup()
+        .replace_needed('android.hardware.biometrics.common-V3-ndk.so', 'android.hardware.biometrics.common-V4-ndk.so')
+        .replace_needed('android.hardware.biometrics.fingerprint-V3-ndk.so', 'android.hardware.biometrics.fingerprint-V4-ndk.so')
+        .binary_regex_replace(b'(?<=\x00)/default\x00', b'/wrapper\x00'),
     'vendor/etc/media_codecs_volcano_v1.xml': blob_fixup()
         .regex_replace('.*media_codecs_dolby_audio.xml.*\n', ''),
     'vendor/etc/public.libraries.txt': blob_fixup()

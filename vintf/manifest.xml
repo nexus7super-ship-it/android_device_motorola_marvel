@@ -213,4 +213,15 @@ SPDX-License-Identifier: BSD-3-Clause-Clear
             <instance>default</instance>
         </interface>
     </hal>
+    <!-- Stock fingerprint HALs, patched to register as "wrapper" -->
+    <hal format="aidl">
+        <name>android.hardware.biometrics.fingerprint</name>
+        <version>3</version>
+        <fqname>IFingerprint/wrapper</fqname>
+    </hal>
+    <hal format="aidl">
+        <name>com.motorola.hardware.biometric.fingerprint</name>
+        <version>2</version>
+        <fqname>IMotoFingerPrint/wrapper</fqname>
+    </hal>
 </manifest>
