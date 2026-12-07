@@ -636,3 +636,8 @@ subsystem mem_buf_vm
 #power_state device node
 /dev/power_state           0660   system      system
 
+# Touchscreen gesture sensors (sensors.moto_ext)
+/sys/class/touchscreen/*    double_tap_enabled    0664    system    system
+/sys/class/touchscreen/*    double_tap_pressed    0664    system    system
+/sys/class/touchscreen/*    udfps_enabled         0664    system    system
+/sys/class/touchscreen/*    udfps_pressed         0664    system    system
