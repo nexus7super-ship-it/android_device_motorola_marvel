@@ -74,6 +74,8 @@ blob_fixups: blob_fixups_user_type = {
     ): blob_fixup()
         .replace_needed('android.hardware.biometrics.common-V3-ndk.so', 'android.hardware.biometrics.common-V4-ndk.so')
         .replace_needed('android.hardware.biometrics.fingerprint-V3-ndk.so', 'android.hardware.biometrics.fingerprint-V4-ndk.so')
+        # Register the stock HALs as "wrapper". In libgf_hal the same
+        # "/default" literal is also used for a second, unused service lookup.
         .binary_regex_replace(b'(?<=\x00)/default\x00', b'/wrapper\x00'),
     'vendor/etc/media_codecs_volcano_v1.xml': blob_fixup()
         .regex_replace('.*media_codecs_dolby_audio.xml.*\n', ''),
