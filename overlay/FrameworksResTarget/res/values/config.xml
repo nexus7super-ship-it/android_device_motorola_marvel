@@ -408,13 +408,6 @@
         <item>nfc,15</item>
     </string-array>
 
-    <!-- The properties of a UDFPS sensor in pixels, in the order listed below: -->
-    <integer-array name="config_udfps_sensor_props" translatable="false">
-        <item>611</item> <!-- sensorLocationX -->
-        <item>2066</item> <!-- sensorLocationY -->
-        <item>91</item> <!-- sensorRadius -->
-    </integer-array>
-
     <!-- If this is true, the screen will come on when you unplug usb/power/whatever. -->
     <bool name="config_unplugTurnsOnScreen">true</bool>
 
