@@ -1,0 +1,3 @@
+# Gyro factory calibration in /mnt/vendor/persist/sensors
+allow hal_camera_default vendor_persist_sensors_file:dir search;
+allow hal_camera_default vendor_persist_sensors_file:file { getattr open read };
