@@ -131,17 +131,6 @@ fi
 setprop ro.vendor.manufacturedate $mdate
 unset fti y m d year month day utag_fti pds_fti fti_utag mdate utag_date
 
-t=$(getprop ro.build.tags)
-if [[ "$t" != *release* ]]; then
-	for p in $(cat /proc/cmdline); do
-		if [ ${p%%:*} = "@" ]; then
-			v=${p#@:}; a=${v%=*}; b=${v#*=}
-			${a%%:*} ${a##*:} $b
-	fi
-	done
-fi
-unset p v a b t
-
 # Cleanup stale/incorrect programmed model value
 # Real values will never contain substrings matching "internal" device name
 product=$(getprop ro.vendor.hw.device)
