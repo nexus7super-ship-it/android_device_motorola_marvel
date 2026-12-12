@@ -176,7 +176,7 @@ on property:sys.boot_completed=1
 
     chmod 0664 /mnt/vendor/persist/camera/focus/offset_cal
     chmod 0664 /mnt/vendor/persist/camera/focus/cal_data
-    chmod 0666 /mnt/vendor/persist/sensors/registry/registry/marvel_icm456xx_0.json.icm456xx_0_platform.gyro.fac_cal.bias
+    chmod 0664 /mnt/vendor/persist/sensors/registry/registry/marvel_icm456xx_0.json.icm456xx_0_platform.gyro.fac_cal.bias
 
     # Set perms for sys file wlan_antenna_en
     chown radio radio /sys/devices/platform/soc/soc:wlan_antenna/wlan_antenna_en
@@ -223,10 +223,6 @@ on property:sys.usb.current_limit=1
 
 on property:sys.usb.current_limit=0
    write /sys/class/power_supply/battery/device/force_charger_suspend 0
-
-on property:sys.boot_completed=1
-    wait /sys/class/drm/card0-DSI-1/panelPcdCheck
-    chmod 0666 /sys/class/drm/card0-DSI-1/panelPcdCheck
 
 on boot
     write /sys/block/${dev.mnt.rootdisk.data}/queue/scheduler bfq
