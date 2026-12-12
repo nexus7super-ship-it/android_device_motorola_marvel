@@ -1,0 +1,2 @@
+# WLAN antenna switch (libmdmcutback)
+allow rild vendor_sysfs_wlan_antenna:file w_file_perms;

@@ -1,0 +1,1 @@
+type vendor_sysfs_wlan_antenna, fs_type, sysfs_type;
