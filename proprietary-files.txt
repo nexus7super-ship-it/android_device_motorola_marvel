@@ -1,5 +1,8 @@
 # All blobs are extracted from the official firmware for the motorola edge 70 fusion
 # (marvel_g, A171WEH.36-31 24fc3ca-70ed6, cid50), unless pinned and noted otherwise.
+# Fingerprint: motorola/marvel_ge/marvel:17/A171WEH.36-31/24fc3ca-70ed6:user/release-keys
+# vendor, odm: motorola/marvel/marvel:14/UWE34HV-A171-ST4/24fc3ca:user/release-keys
+# system, system_ext, product: motorola/marvel_g/msi:17/A171WEM-A171-ST4/70ed6:user/release-keys
 
 # ACDB
 vendor/etc/acdbdata/ffv_models/ffv__5.0.1_0.1__3.0.0_0.0__eai_2.10_enpu3.pmd
@@ -762,6 +765,8 @@ product/etc/permissions/privapp-permissions-com.google.android.euicc.xml
 product/priv-app/EuiccGoogle/EuiccGoogle.apk;PRESIGNED
 
 # Fingerprint
+# Pinned: the HALs and libgf_hal get their "/default" instance literal patched
+# to "/wrapper", so a firmware update moving it shows up as a hash mismatch.
 vendor/bin/hw/android.hardware.biometrics.fingerprint-service-rbs|04d1cb6fb909a61289888dfbafb91510176a2d78|4aaf58fc5277fe3fbab58856fcb3ca9bb66b3f58
 vendor/bin/hw/android.hardware.biometrics.fingerprint@2.1-goodixservice|34debadde643052a85916059b1cc7ca32be9ba00|f263957f8c271a4c129bf2e3dda5452f1fe7fcd6
 vendor/bin/init.oem.fingerprint2.sh
@@ -886,7 +891,7 @@ vendor/etc/init/init.qti.graphics.rc
 vendor/lib64/hw/vulkan.adreno.so
 vendor/lib64/hw/vulkan.pastel.so
 
-# HotwordEnrollment
+# HotwordEnrollment - DSP hotword enrollment for Google Assistant (with GApps)
 product/priv-app/HotwordEnrollmentXGoogleHEXAGON_WIDEBAND/HotwordEnrollmentXGoogleHEXAGON_WIDEBAND.apk
 system_ext/etc/permissions/com.android.hotwordenrollment.common.util.xml
 system_ext/framework/com.android.hotwordenrollment.common.util.jar
@@ -1473,6 +1478,7 @@ system_ext/lib64/vendor.qti.ImsRtpService-V2-ndk.so
 system_ext/lib64/vendor.qti.ims.datachannelservice-V3-ndk.so
 system_ext/lib64/vendor.qti.imsrtpservice@3.0.so
 system_ext/lib64/vendor.qti.imsrtpservice@3.1.so
+# Pinned: apktool doesn't produce a stable zip entry order, contents are identical
 system_ext/priv-app/ims/ims.apk;REQUIRED=QtiTelephonyCompat|ca097b8ad8c6ba17d5b5cb4e85e7ff01966c090e|ca027a8fd717f8c9e0044f45ad74afa98f7a52e1
 
 # RIL - system_ext
@@ -1702,6 +1708,7 @@ vendor/bin/cnss-daemon
 vendor/etc/init/init.vendor.wlan.rc
 
 # WiFi Display (system)
+# Pinned: patched with apktool like ims.apk
 system/framework/WfdCommon.jar;BOOT_JAR|27251f8421652af8abffb1f3fd9449fe0ec64ee5|6d1f1d953c48a414e978263256e2ed3aec1580b7
 system_ext/bin/wfdservice64
 system_ext/etc/init/wfdservice.rc

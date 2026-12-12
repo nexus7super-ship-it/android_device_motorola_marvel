@@ -1,5 +1,6 @@
 # All firmware images are extracted from the official firmware for the motorola edge 70 fusion
 # (marvel_g, A171WEH.36-31 24fc3ca-70ed6, cid50). bootloader.img and radio.img are STAR archives.
+# Fingerprint: motorola/marvel_ge/marvel:17/A171WEH.36-31/24fc3ca-70ed6:user/release-keys
 
 abl.elf:abl.img;AB
 aop.mbn:aop.img;AB
