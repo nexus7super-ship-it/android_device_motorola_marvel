@@ -80,7 +80,8 @@ blob_fixups: blob_fixups_user_type = {
     'vendor/etc/media_codecs_volcano_v1.xml': blob_fixup()
         .regex_replace('.*media_codecs_dolby_audio.xml.*\n', ''),
     'vendor/etc/public.libraries.txt': blob_fixup()
-        .regex_replace('libqti-perfd-client.so\n', ''),
+        .regex_replace('libqti-perfd-client.so\n', '')
+        .regex_replace('(libanc_sr|libanc_hdr_adapter_(raw_sr_main|raw_sr_tele|rear_tele)|libenginepostproc.moto|libiqi_bridge|libportrait_repair_qnn|libpostprocclient.moto).so\n', ''),
     'vendor/etc/seccomp_policy/wfdhdcphalservice.policy': blob_fixup()
         .add_line_if_missing('rt_tgsigqueueinfo: 1'),
     'vendor/etc/sensors/hals.conf': blob_fixup()
