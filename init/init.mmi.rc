@@ -297,14 +297,10 @@ on charger
     trigger late-fs
     trigger post-fs-data
     trigger moto-charger
-    trigger tks-charger
 
 on moto-charger
     class_stop main
     class_stop late_start
-
-on tks-charger && property:persist.sys.tksautoboot=1
-    setprop sys.powerctl "reboot,tks-charger"
 
 on property:sys.boot_completed=1
     # Change batt_info sys node permission for batt_health
