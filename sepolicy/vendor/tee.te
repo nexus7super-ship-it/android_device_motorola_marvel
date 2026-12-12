@@ -1,0 +1,3 @@
+# qseecomd probes all UFS LUNs, denied on stock as well
+dontaudit tee vendor_ufs_lun_bsg_device:chr_file rw_file_perms;
+dontaudit tee { boot_block_device vendor_gpt_block_device vendor_xbl_block_device }:blk_file read;

@@ -1,2 +1,6 @@
 # Wrapper looks up the stock HAL instance
 hal_client_domain(hal_fingerprint_default, hal_fingerprint)
+
+# gf.debug.* is outside the vendor namespace and only used for debugging
+dontaudit hal_fingerprint_default default_prop:file read;
+dontaudit hal_fingerprint_default default_prop:property_service set;

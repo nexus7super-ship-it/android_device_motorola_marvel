@@ -1,0 +1,2 @@
+# camera.ko tries to raise the CCI IRQ thread priority, non-fatal
+dontaudit vendor_modprobe self:capability sys_nice;

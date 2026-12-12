@@ -1,2 +1,5 @@
 # WLAN antenna switch (libmdmcutback)
 allow rild vendor_sysfs_wlan_antenna:file w_file_perms;
+
+# persist.wifi.* antenna switch hints, only set by Motorola system apps
+dontaudit rild default_prop:file read;

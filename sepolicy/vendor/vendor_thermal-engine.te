@@ -1,0 +1,4 @@
+# thermal-engine scans /proc for its clients, which triggers ptrace
+# checks. Denied on stock as well.
+dontaudit vendor_thermal-engine self:capability sys_ptrace;
+dontaudit vendor_thermal-engine domain:file read;

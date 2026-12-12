@@ -1,0 +1,2 @@
+# krfcommd binds the RFCOMM PSM, the kernel RFCOMM socket is unused
+dontaudit kernel self:capability net_bind_service;
