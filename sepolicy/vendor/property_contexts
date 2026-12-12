@@ -1,0 +1,5 @@
+# Fingerprint
+vendor.hw.fps.sn                u:object_r:vendor_mot_fingerprint_prop:s0 exact string
+
+# Hardware
+ro.boot.strongbox_support       u:object_r:vendor_mot_hw_prop:s0 exact bool
