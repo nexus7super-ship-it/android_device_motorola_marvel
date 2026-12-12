@@ -9,5 +9,8 @@ genfscon sysfs /devices/platform/soc/ac0000.qcom,qupv3_0_geni_se/a80000.spi/spi_
 genfscon sysfs /devices/platform/soc/ac0000.qcom,qupv3_0_geni_se/a84000.i2c/i2c-1/1-0029/wakeup u:object_r:sysfs_wakeup:s0
 genfscon sysfs /devices/platform/soc/soc:qcom,pmic_glink_log/soc:qcom,pmic_glink_log:qcom,bm_adsp_ulog/wakeup u:object_r:sysfs_wakeup:s0
 
+# Storage
+genfscon sysfs /devices/platform/soc/1d84000.ufshc/host0/target0:0:0/0:0:0:4/block/sde/queue/discard_max_bytes u:object_r:vendor_sysfs_mmc_host:s0
+
 # WLAN
 genfscon sysfs /devices/platform/soc/soc:wlan_antenna/wlan_antenna_en u:object_r:vendor_sysfs_wlan_antenna:s0
