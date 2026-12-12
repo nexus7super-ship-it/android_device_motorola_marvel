@@ -227,7 +227,6 @@ PRODUCT_PACKAGES += \
 PRODUCT_PACKAGES += \
     init.class_main.sh \
     init.mmi.boot.sh \
-    init.mmi.cap.sh \
     init.mmi.touch.sh \
     init.oem.hw.sh \
     init.qcom.class_core.sh \
