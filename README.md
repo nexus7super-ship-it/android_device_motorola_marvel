@@ -19,7 +19,7 @@ The device, vendor and kernel repositories are not part of the LineageOS
 manifest yet. Install `git-lfs` first, the vendor repository stores the
 firmware images under `radio/` with Git LFS.
 
-```
+```sh
 repo init -u https://github.com/LineageOS/android.git -b lineage-24.0 --git-lfs --no-clone-bundle
 ```
 
@@ -42,11 +42,9 @@ Save this as `.repo/local_manifests/marvel.xml`:
 
 Then sync and build:
 
-```
+```sh
 repo sync
 source build/envsetup.sh
 lunch lineage_marvel-cp2a-userdebug
 m bacon
 ```
-
-`breakfast marvel` does not work until the repositories are hosted by LineageOS.
