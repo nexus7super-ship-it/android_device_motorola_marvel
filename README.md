@@ -15,9 +15,9 @@ Shipped Android Version | 16
 
 ## Building
 
-The device, vendor and kernel repositories are not part of the LineageOS
-manifest yet. Install `git-lfs` first, the vendor repository stores the
-firmware images under `radio/` with Git LFS.
+The device and kernel repositories are not part of the LineageOS manifest yet.
+[lineage-marvel](https://github.com/nexus7super-ship-it/lineage-marvel) has a
+script that runs all of the following steps and an installation guide.
 
 ```sh
 repo init -u https://github.com/LineageOS/android.git -b lineage-24.0 --git-lfs --no-clone-bundle
@@ -36,14 +36,28 @@ Save this as `.repo/local_manifests/marvel.xml`:
   <project path="kernel/motorola/sm7635" name="android_kernel_motorola_sm7635" remote="marvel" />
   <project path="kernel/motorola/sm7635-devicetrees" name="android_kernel_motorola_sm7635-devicetrees" remote="marvel" />
   <project path="kernel/motorola/sm7635-modules" name="android_kernel_motorola_sm7635-modules" remote="marvel" />
-  <project path="vendor/motorola/marvel" name="proprietary_vendor_motorola_marvel" remote="marvel" />
 </manifest>
 ```
 
-Then sync and build:
+Sync the source:
 
 ```sh
 repo sync
+```
+
+The vendor files are not distributed. Generate them from the stock firmware
+package A171WEH.36-31 for the XT2605-1. This needs `fsck.erofs` and about 60 GB
+in `TMPDIR`:
+
+```sh
+cd device/motorola/marvel
+./extract-files.py /path/to/firmware.zip
+cd -
+```
+
+Then build:
+
+```sh
 source build/envsetup.sh
 lunch lineage_marvel-cp2a-userdebug
 m bacon
